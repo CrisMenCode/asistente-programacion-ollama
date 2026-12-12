@@ -1,0 +1,27 @@
+{
+  "casos": [
+    {
+      "caso": "Estado de Ollama",
+      "entrada": null,
+      "http": 200,
+      "resultado": {
+        "ollama_disponible": false,
+        "modelo_instalado": false,
+        "modelo": "llama3.2:latest"
+      },
+      "criterio_automatico": true
+    },
+    {
+      "caso": "Ollama inaccesible",
+      "entrada": {
+        "pregunta": "¿Qué es una lista de Python?"
+      },
+      "http": 503,
+      "resultado": {
+        "detail": "Ollama no responde. Abre Ollama o ejecuta ollama serve."
+      },
+      "criterio_automatico": true
+    }
+  ],
+  "ollama_ps": null
+}

@@ -1,0 +1,163 @@
+{
+  "casos": [
+    {
+      "caso": "Estado de Ollama",
+      "entrada": null,
+      "http": 200,
+      "resultado": {
+        "ollama_disponible": true,
+        "modelo_instalado": true,
+        "modelo": "llama3.2:latest"
+      },
+      "criterio_automatico": true
+    },
+    {
+      "caso": "Contrato OpenAPI",
+      "entrada": null,
+      "http": 200,
+      "resultado": {
+        "rutas": [
+          "/api/estado",
+          "/api/preguntar"
+        ]
+      },
+      "criterio_automatico": true
+    },
+    {
+      "caso": "Pregunta en blanco",
+      "entrada": {
+        "pregunta": "   "
+      },
+      "http": 422,
+      "resultado": [
+        {
+          "tipo": "string_too_short",
+          "campo": [
+            "body",
+            "pregunta"
+          ]
+        }
+      ],
+      "criterio_automatico": true
+    },
+    {
+      "caso": "Pregunta demasiado larga",
+      "entrada": {
+        "longitud_pregunta": 2001
+      },
+      "http": 422,
+      "resultado": [
+        {
+          "tipo": "string_too_long",
+          "campo": [
+            "body",
+            "pregunta"
+          ]
+        }
+      ],
+      "criterio_automatico": true
+    },
+    {
+      "caso": "Historial con una respuesta vacía",
+      "entrada": {
+        "pregunta": "Continúa",
+        "historial": [
+          {
+            "pregunta": "¿Qué es Python?",
+            "respuesta": " "
+          }
+        ]
+      },
+      "http": 422,
+      "resultado": [
+        {
+          "tipo": "string_too_short",
+          "campo": [
+            "body",
+            "historial",
+            0,
+            "respuesta"
+          ]
+        }
+      ],
+      "criterio_automatico": true
+    },
+    {
+      "caso": "Explicación de Python",
+      "entrada": {
+        "pregunta": "¿Cuál es la diferencia de mutabilidad entre una lista y una tupla en Python? Responde en una frase y muestra una asignación que cree cada una, sin modificarlas."
+      },
+      "http": 200,
+      "resultado": {
+        "respuesta": "La diferencia clave entre una lista y una tupla en Python es que las listas son mutables, lo que significa que se pueden modificar después de su creación, mientras que las tuplas son inmutables y no se pueden modificar.\n\n```markdown\n# Crear una lista\nlista = [1, 2, 3]\nprint(\"Lista original:\", lista)\n\n# Crear una tupla\ntupla = (1, 2, 3)\nprint(\"Tupla original:\", tupla)\n\n# Intentar modificar la lista\nlista[0] = 10\nprint(\"Lista modificada:\", lista)\n\n# Intentar modificar la tupla\ntupla = (1, 2, 3)  # La tupla se vuelve inmutable al intentar reasignarla\nprint(\"Tupla modificada:\", tupla)\n```\n\nEn este ejemplo, la lista se puede modificar, pero la tupla no se puede modificar después de su creación.",
+        "modelo": "llama3.2:latest",
+        "duracion_ms": 23279,
+        "completa": true
+      },
+      "criterio_automatico": true
+    },
+    {
+      "caso": "Diagnóstico de un error",
+      "entrada": {
+        "pregunta": "len(42) causa TypeError en Python. Quiero contar los dígitos de 42. Explica el motivo en una frase y muestra una expresión que obtenga 2."
+      },
+      "http": 200,
+      "resultado": {
+        "respuesta": "El motivo es que `len()` se utiliza para obtener el número de elementos en una secuencia, como una lista o un string, pero no para contar los dígitos de un número entero.\n\nAquí tienes un ejemplo de cómo contar los dígitos de un número entero en Python:\n\n```python\ndef contar_digitos(n):\n    return len(str(n))\n\nprint(contar_digitos(42))  # Salida: 2\n```\n\nEn este ejemplo, convertimos el número entero a una cadena de string y luego obtenemos su longitud con `len()`, lo que nos da el número de dígitos.",
+        "modelo": "llama3.2:latest",
+        "duracion_ms": 13612,
+        "completa": true
+      },
+      "criterio_automatico": true
+    },
+    {
+      "caso": "Métodos HTTP",
+      "entrada": {
+        "pregunta": "En dos frases, explica cuándo usar GET y cuándo POST si una API REST permite consultar la lista de libros y registrar un libro nuevo."
+      },
+      "http": 200,
+      "resultado": {
+        "respuesta": "Para consultar la lista de libros, se debe utilizar la solicitud HTTP GET porque se trata de una solicitud de lectura, donde se solicita información existente. Por otro lado, para registrar un libro nuevo, se debe utilizar la solicitud HTTP POST porque se trata de una solicitud de creación, donde se envían datos nuevos para crear un recurso.",
+        "modelo": "llama3.2:latest",
+        "duracion_ms": 7638,
+        "completa": true
+      },
+      "criterio_automatico": true
+    },
+    {
+      "caso": "Primer turno",
+      "entrada": {
+        "pregunta": "En Python define una función llamada calcular_total que sume una lista de precios. Muestra solo tres líneas de código."
+      },
+      "http": 200,
+      "resultado": {
+        "respuesta": "**Python**\n```markdown\ndef calcular_total(precios):\n    total = sum(precios)\n    return total\n```\n**Ejemplo de uso:**\n```markdown\nprecios = [10.99, 5.49, 7.99]\ntotal = calcular_total(precios)\nprint(\"Total:\", total)\n```\nEn este ejemplo, la función `calcular_total` toma una lista de precios como entrada y devuelve la suma de todos los precios. El ejemplo de uso muestra cómo llamar a la función con una lista de precios y imprimir el resultado.",
+        "modelo": "llama3.2:latest",
+        "duracion_ms": 12446,
+        "completa": true
+      },
+      "criterio_automatico": true
+    },
+    {
+      "caso": "Pregunta de seguimiento",
+      "entrada": {
+        "pregunta": "Mantén exactamente el mismo nombre. Modifica la función anterior para restar un descuento fijo una sola vez, después de sumar todos los precios. Responde solo con el bloque de Python.",
+        "historial": [
+          {
+            "pregunta": "En Python define una función llamada calcular_total que sume una lista de precios. Muestra solo tres líneas de código.",
+            "respuesta": "**Python**\n```markdown\ndef calcular_total(precios):\n    total = sum(precios)\n    return total\n```\n**Ejemplo de uso:**\n```markdown\nprecios = [10.99, 5.49, 7.99]\ntotal = calcular_total(precios)\nprint(\"Total:\", total)\n```\nEn este ejemplo, la función `calcular_total` toma una lista de precios como entrada y devuelve la suma de todos los precios. El ejemplo de uso muestra cómo llamar a la función con una lista de precios y imprimir el resultado."
+          }
+        ]
+      },
+      "http": 200,
+      "resultado": {
+        "respuesta": "```markdown\ndef calcular_total(precios, descuento):\n    total = sum(precios) - descuento\n    return total\n```",
+        "modelo": "llama3.2:latest",
+        "duracion_ms": 4045,
+        "completa": true
+      },
+      "criterio_automatico": true
+    }
+  ],
+  "ollama_ps": "NAME               ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL                   \nllama3.2:latest    a80c4f17acd5    2.6 GB    100% CPU     4096       llamacpp    About a minute from now"
+}

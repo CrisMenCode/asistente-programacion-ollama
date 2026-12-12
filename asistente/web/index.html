@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Asistente de programación</title>
+  <link rel="stylesheet" href="/static/estilos.css">
+  <script defer src="/static/asistente.js"></script>
+</head>
+<body>
+  <header class="barra">
+    <div class="barra-contenido">
+      <div class="marca"><span class="terminal" aria-hidden="true">&gt;_</span><span>Asistente de programación</span></div>
+      <a href="/docs">Documentación API <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main class="espacio">
+    <aside class="lateral">
+      <button id="reiniciar" class="nuevo" type="button"><span aria-hidden="true">＋</span> Nueva conversación</button>
+      <section class="ejemplos" aria-labelledby="titulo-ejemplos">
+        <h2 id="titulo-ejemplos">Preguntas de ejemplo</h2>
+        <button type="button" data-pregunta="En Python, ¿cuál es la diferencia entre una lista y una tupla? Dame un ejemplo breve.">Listas y tuplas <span aria-hidden="true">↗</span></button>
+        <button type="button" data-pregunta="len(42) causa TypeError en Python. Quiero contar los dígitos de 42. Explica el motivo en una frase y muestra una expresión que obtenga 2.">Entender un TypeError <span aria-hidden="true">↗</span></button>
+        <button type="button" data-pregunta="¿Cuál es la diferencia entre GET y POST en una API REST? Dame un ejemplo de cada uno.">GET y POST en una API <span aria-hidden="true">↗</span></button>
+      </section>
+      <section class="conexion" aria-label="Conexión local">
+        <span class="punto" id="punto" data-estado="cargando" aria-hidden="true"></span>
+        <div><strong id="conexion" role="status">Comprobando Ollama</strong><small id="modelo">Llama 3.2</small></div>
+        <button id="comprobar" type="button" title="Comprobar conexión" aria-label="Comprobar conexión">↻</button>
+      </section>
+    </aside>
+    <section class="trabajo" aria-labelledby="titulo-chat">
+      <header class="encabezado-chat">
+        <h1 id="titulo-chat">Consulta de programación</h1>
+        <p>Entiende un concepto, revisa un error o pide un ejemplo de código.</p>
+      </header>
+      <div id="conversacion" role="log" aria-label="Respuestas del asistente"></div>
+      <form id="formulario">
+        <label for="pregunta">Tu pregunta</label>
+        <textarea id="pregunta" rows="3" maxlength="2000" required placeholder="Ejemplo: ¿Cómo recorro un diccionario en Python?"></textarea>
+        <div class="acciones">
+          <span id="contador" aria-hidden="true">0 / 2000</span>
+          <button class="enviar" type="submit">Enviar pregunta <span aria-hidden="true">↑</span></button>
+        </div>
+        <p id="aviso" role="status"></p>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

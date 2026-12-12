@@ -1,0 +1,13 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Proyecto B · Asistente local",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "asistente",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal"
+    }
+  ]
+}
